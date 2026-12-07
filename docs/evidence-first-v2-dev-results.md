@@ -13,6 +13,7 @@ These results are strictly from a 12-case development slice with overlapping top
 - **Run ID:** `20261126T135939902519Z` (`2026-11-26T13:59:39.983984+00:00` to `2026-11-26T14:19:05.192438+00:00`)
 - **Runner:** `scripts/run_evidence_first_v2.py` (persists `request.raw.json` and `response.raw.json` before parsing; preserves malformed outputs and transport failures without retry)
 - **Scorer:** `scripts/grade_evidence_first_v2.py` (blinded opaque IDs via `runs/generation/evidence_first_v2/20261126T135939902519Z/blind/sheet.json`)
+- **Revised trace-bound score artifact:** `runs/generation/evidence_first_v2/20261126T135939902519Z/score_v2.json` (`scorer_version = "2"`, re-audited directly from hash-bound `trace.json` files with on-disk benchmark, prompt, passage, and annotation verification; original `score.json` preserved untouched)
 - **Frozen-input verification:** `passed` (`338/338` checks, `0` errors) in `runs/generation/evidence_first_v2/20261126T135939902519Z/verification.json`
 - **Model and runtime:** `qwen3:4b`, Ollama `0.40.10`, digest `359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7` (verified unchanged before and after all 24 attempts)
 - **Fixed request controls (both arms):** `num_ctx=4096`, `num_predict=512`, `temperature=0`, `think=false`, `stream=false`
@@ -40,14 +41,19 @@ These results are strictly from a 12-case development slice with overlapping top
 | --- | ---: | ---: | ---: |
 | Attempts | `12` | `12` | `0` |
 | Transport failures | `0/12` | `0/12` | `0` |
+| Unparseable invalid attempts | `0/12` | `0/12` | `0` |
 | Invalid outputs (structural/quotation audit) | `0/12` | `0/12` | `0` |
 | Substantive answers (coverage) | `3/12` (`25.0%`) | `11/12` (`91.7%`) | `+8` |
 | Abstentions | `9/12` (`75.0%`) | `1/12` (`8.3%`) | `-8` |
 | Clean answers (grounded + complete + valid + 0 overlength) | `2/12` (`16.7%`) | `4/12` (`33.3%`) | `+2` |
 | Complete answers (`is_complete=true`) | `2/12` (`16.7%`) | `5/12` (`41.7%`) | `+3` |
 | Complete abstentions (`abstention_complete=true`) | `2/12` (`B26`, `B29`) | `0/12` | `-2` |
+| Total complete responses (answers + abstentions) | `4/12` (`33.3%`) | `5/12` (`41.7%`) | `+1` |
 | False abstentions | `6/12` | `0/12` | `-6` |
 | Unsupported substantive answers | `0/3` | `1/11` (`B29`) | `+1` |
+| Content errors (substantive answers) | `1/3` (`33.3%`) | `6/11` (`54.5%`) | `+5` |
+| Protocol violations (substantive answers) | `1/3` (`33.3%`) | `4/11` (`36.4%`) | `+3` |
+| Protocol violations (all attempts) | `1/12` (`8.3%`) | `5/12` (`41.7%`) | `+4` |
 | Cases with overlength quote (`>= 30` words) | `1/12` (`B05`) | `5/12` (`B05`, `B13`, `B21`, `B28`, `B30`) | `+4` |
 | Total overlength excerpts (`>= 30` words) | `3` | `8` | `+5` |
 | Combined selective error (substantive answers) | `1/3` (`33.3%`) | `7/11` (`63.6%`) | `+6` count (`+30.3 pp`) |
@@ -75,6 +81,8 @@ These results are strictly from a 12-case development slice with overlapping top
 | Invalid outputs do not increase | `v2 <= v1` | `0 <= 0` | PASS |
 | Substantive answers with combined selective errors do not increase | `v2 <= v1` | `7 > 1` | **FAIL** |
 | **Overall gate** | **All criteria pass** | **5 criteria failed** | **DO NOT ADVANCE** |
+
+Re-scoring from hash-bound `trace.json` files with the fixed zero-control quote-length gate (`score_v2.json`) leaves the verdict (`advance = false`) and all five failing criteria unchanged.
 
 ---
 

@@ -21,9 +21,10 @@ python scripts/validate_benchmark.py --benchmark benchmarks/pilot.json
 python scripts/validate_benchmark.py --benchmark benchmarks/extension-v1.json
 python scripts/validate_benchmark.py --benchmark benchmarks/extension-v2.json
 python scripts/evaluate_fixed_baselines.py --output runs/policy_data/fixed_baselines_replay.json
+python scripts/grade_evidence_first_v2.py score runs/generation/evidence_first_v2/20261126T135939902519Z --annotations semantic-audits/evidence-first-v2-dev-20261126.json --output runs/generation/evidence_first_v2/20261126T135939902519Z/score_replay.json
 ```
 
-The baseline replay reads the saved paired dataset and writes a separate report. It requires no model server. Fresh generation experiments use Ollama with `qwen3:4b`. See the [experiment protocol](docs/evidence-first-v2-dev-experiment.md) for the pinned inputs, model settings, and advance criteria.
+Both replay commands read saved artifacts (`paired_questions_v1.json` and the hash-bound `trace.json` files) and write separate reports without modifying historical outputs. Neither requires a model server. Fresh generation experiments use Ollama with `qwen3:4b`. See the [experiment protocol](docs/evidence-first-v2-dev-experiment.md) for the pinned inputs, model settings, and advance criteria.
 
 ## Repository guide
 
